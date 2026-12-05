@@ -35,8 +35,14 @@ without a hand on the keyboard or touchpad.
       a key press and holding a key down.
 - [ ] The first example to make work: a long blink holds the spacebar, as
       push-to-talk for speaking a command to Claude. To be designed: what ends
-      the hold (a second long blink, or a time limit), and how a long blink is
-      told apart from an ordinary one and from simply closing the eyes.
+      the hold (a second long blink, or a time limit).
+- [ ] Define a long blink as the eyes staying closed for longer than a set
+      duration. That duration is either a setting the user chooses, or a
+      variable recorded at calibration: the longest blink the user made while
+      not speaking. Anything longer than their longest ordinary blink is then
+      deliberate.
+- [ ] Record that variable during calibration and save it with the rest of
+      the calibration.
 - [ ] Keyboard injection in both backends, which today send only pointer and
       touch events.
 - [ ] Blink and wink detection as events. The eyelid opening is already
