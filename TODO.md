@@ -34,8 +34,10 @@ without a hand on the keyboard or touchpad.
       a long blink, a wink and the different pinches; actions include a click,
       a key press and holding a key down.
 - [ ] The first example to make work: a long blink holds the spacebar, as
-      push-to-talk for speaking a command to Claude. To be designed: what ends
-      the hold (a second long blink, or a time limit).
+      push-to-talk for speaking a command to Claude. The hold ends when the
+      user opens their eyes, or says "close mic".
+- [ ] Hearing "close mic", and knowing whether the user is speaking, needs
+      microphone input, which AirTouch does not have today.
 - [ ] Define a long blink as the eyes staying closed for longer than a set
       duration. That duration is either a setting the user chooses, or a
       variable recorded at calibration: the longest blink the user made while
