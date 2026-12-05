@@ -8,6 +8,16 @@ order of usefulness within each group. Nothing here is started.
 These come first. Together they are what would let someone use the desktop
 without a hand on the keyboard or touchpad.
 
+### Two ways to set up
+
+- [ ] An explicit setup tutorial: a guided first run that teaches each gesture
+      and each step of speaking a command, and calibrates as it goes. By the
+      end it has the gaze calibration, the user's long-blink duration and
+      their default configuration.
+- [ ] As the alternative, a quick settings menu: the user chooses their
+      settings directly, and the calibration follows from those choices,
+      covering only what they need.
+
 ### Calibration that is quick to start and keeps getting better
 
 - [ ] Research first, intensively: survey the published work on few-point,
