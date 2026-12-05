@@ -76,6 +76,11 @@ send. Holding the key is only the first step.
       their input during it.
 - [ ] Work out the hand-off between steps: what opens the mic, where spoken
       commands are recognised in the flow, and what sends the finished text.
+- [ ] Keep it simple: the spacebar is the one key used for Claude commands.
+- [ ] During a long blink the user's eyes are closed, so they cannot see what
+      happens on screen. Play a beep when Claude is responding, so that it is
+      not missed. To be worked out: how AirTouch learns that Claude is
+      responding.
 
 ## Gestures
 
