@@ -122,7 +122,8 @@ is needed.
 
 ## What's next
 
-See [TODO.md](TODO.md).
+See [TODO.md](TODO.md) for upcoming features, with accessibility first, and
+[ACCESSIBILITY.md](ACCESSIBILITY.md) for notes on the ISO standards that apply.
 
 ## Credits
 

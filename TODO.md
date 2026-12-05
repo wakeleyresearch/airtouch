@@ -6,7 +6,8 @@ order of usefulness within each group. Nothing here is started.
 ## Accessibility
 
 These come first. Together they are what would let someone use the desktop
-without a hand on the keyboard or touchpad.
+without a hand on the keyboard or touchpad. The ISO standards that apply, with
+links, are in [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ### Two ways to set up
 
