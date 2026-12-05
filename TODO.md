@@ -36,8 +36,11 @@ without a hand on the keyboard or touchpad.
 - [ ] The first example to make work: a long blink holds the spacebar, as
       push-to-talk for speaking a command to Claude. The hold ends when the
       user opens their eyes, or says "close mic".
-- [ ] Hearing "close mic", and knowing whether the user is speaking, needs
-      microphone input, which AirTouch does not have today.
+- [ ] The real problem to solve is the whole progression, hands-free:
+      spacebar held to open the mic, then speech to text, then send. Holding
+      the key is only the first step. Work out each step and the hand-off to
+      the next: what opens the mic, where "close mic" is recognised in that
+      flow, and what sends the finished text.
 - [ ] Define a long blink as the eyes staying closed for longer than a set
       duration. That duration is either a setting the user chooses, or a
       variable recorded at calibration: the longest blink the user made while
