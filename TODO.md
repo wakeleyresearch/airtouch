@@ -5,7 +5,7 @@ order of usefulness within each group. Nothing here is started.
 
 ## Accessibility
 
-These two come first. Together they are what would let someone use the desktop
+These come first. Together they are what would let someone use the desktop
 without a hand on the keyboard or touchpad.
 
 ### Calibration that is quick to start and keeps getting better
@@ -33,18 +33,6 @@ without a hand on the keyboard or touchpad.
 - [ ] Let the user map gestures to actions in a config file. Gestures include
       a long blink, a wink and the different pinches; actions include a click,
       a key press and holding a key down.
-- [ ] The first example to make work: a long blink holds the spacebar, as
-      push-to-talk for speaking a command to Claude.
-- [ ] The default: a long blink opens the mic, and it stays open while the
-      user speaks the whole command or prompt, whether or not they open their
-      eyes. A second long blink sends it.
-- [ ] As a setting instead of the default: the hold ends when the user opens
-      their eyes, or says "close mic".
-- [ ] The real problem to solve is the whole progression, hands-free:
-      spacebar held to open the mic, then speech to text, then send. Holding
-      the key is only the first step. Work out each step and the hand-off to
-      the next: what opens the mic, where "close mic" is recognised in that
-      flow, and what sends the finished text.
 - [ ] Define a long blink as the eyes staying closed for longer than a set
       duration. That duration is either a setting the user chooses, or a
       variable recorded at calibration: the longest blink the user made while
@@ -56,6 +44,28 @@ without a hand on the keyboard or touchpad.
       touch events.
 - [ ] Blink and wink detection as events. The eyelid opening is already
       measured, but only to discard frames in which the iris cannot be placed.
+
+### Speaking a command to Claude, hands-free
+
+The first thing to make work with the gestures above. The problem to solve is
+the whole progression: spacebar held to open the mic, then speech to text, then
+send. Holding the key is only the first step.
+
+- [ ] Treat the progression as states: waiting, mic open, text ready, sent.
+      Within each state the user must be able to carry out the next step with
+      a gesture, so that nothing depends on a single way of doing it.
+- [ ] Spoken commands while the mic is open. The user can say a command to
+      close the mic, to send the command and continue, or to keep the mic open
+      until a long blink.
+- [ ] The default configuration: a long blink opens the mic, and it stays open
+      while the user speaks the whole command or prompt, whether or not they
+      open their eyes. A second long blink sends it.
+- [ ] Other configurations to choose from, such as the mic closing when the
+      user opens their eyes.
+- [ ] Select each user's default configuration at calibration, according to
+      their input during it.
+- [ ] Work out the hand-off between steps: what opens the mic, where spoken
+      commands are recognised in the flow, and what sends the finished text.
 
 ## Gestures
 
