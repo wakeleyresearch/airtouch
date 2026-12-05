@@ -34,8 +34,12 @@ without a hand on the keyboard or touchpad.
       a long blink, a wink and the different pinches; actions include a click,
       a key press and holding a key down.
 - [ ] The first example to make work: a long blink holds the spacebar, as
-      push-to-talk for speaking a command to Claude. The hold ends when the
-      user opens their eyes, or says "close mic".
+      push-to-talk for speaking a command to Claude.
+- [ ] The default: a long blink opens the mic, and it stays open while the
+      user speaks the whole command or prompt, whether or not they open their
+      eyes. A second long blink sends it.
+- [ ] As a setting instead of the default: the hold ends when the user opens
+      their eyes, or says "close mic".
 - [ ] The real problem to solve is the whole progression, hands-free:
       spacebar held to open the mic, then speech to text, then send. Holding
       the key is only the first step. Work out each step and the hand-off to
