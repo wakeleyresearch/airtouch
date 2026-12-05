@@ -1,7 +1,59 @@
 # Upcoming features
 
-Proposed work. The accessibility group is the priority; the rest is roughly in
-order of usefulness within each group. Nothing here is started.
+Proposed work. Start with "Resume here", which records where testing stopped.
+After that the accessibility group is the priority; the rest is roughly in
+order of usefulness within each group. None of the features is started.
+
+## Resume here: hand touch does not work yet on this laptop
+
+Where testing stopped on 5 December 2026. AirTouch was run in hand-only mode
+(`uv run airtouch --mode touch --preview`) and did not give a usable
+touchscreen.
+
+What was found:
+
+- The self-check passes: both models load, the camera delivers 1280x720, the
+  face is seen, and input through GNOME works with no setup. There is no eye
+  calibration yet.
+- Hand tracking, pinch detection and delivery of touch events to GNOME all
+  work mechanically. What the desktop then does with a delivered touch has
+  not been confirmed.
+- **The hand is held lower than the mapped region.** In the one clear attempt
+  the hand was at 31-48% across and 68-76% down the mirrored camera view. The
+  default region ends at 65% down, so the pinch was detected but the touch
+  landed on the bottom edge of the screen.
+- **A resting hand is taken for input.** A hand lying still at 13-25% across
+  and 83-94% down, probably on the keyboard or touchpad, sent the pointer to
+  the bottom-left corner. Its thumb and index finger sit close enough together
+  (a pinch value of 0.22-0.28 against a threshold of 0.25) to cause a stray
+  touch there.
+- **The frame rate is low**, 11-16 frames a second. The camera alone delivers
+  only 15-19, even at 640x360, which points to a long exposure in the room's
+  light. Hand tracking takes 40-57 ms a frame on top. A smaller picture does
+  not help.
+- Eye tracking was not tested at all, on screen or off, because it needs a
+  calibration first.
+
+What to do next:
+
+- [ ] Decide whether a hand outside the mapped region should be ignored
+      instead of being pinned to the nearest edge (`airtouch/gesture.py`).
+      Without this, a resting hand keeps dragging the pointer into the corner
+      whatever the region is. This was proposed and is awaiting a decision.
+- [ ] Try the region moved down: `--box 0.2,0.35,0.8,0.8`. It is based on a
+      single attempt, so adjust it from more of them.
+- [ ] Learn the region from where the user actually holds their hand, as part
+      of calibration, so that it is not a fixed default.
+- [ ] Confirm that a delivered touch really acts on the desktop: pinch on a
+      button and see it pressed.
+- [ ] Test again with more light on the hand and see whether the frame rate
+      rises.
+- [ ] Run `uv run airtouch --calibrate`, then test the eyes, including gaze
+      that falls off the screen.
+
+How it was measured: the same pipeline as the app, with a line printed every
+two seconds giving the frame rate, the hand's place in the camera view, the
+range of the pinch value, and the events sent.
 
 ## Accessibility
 
