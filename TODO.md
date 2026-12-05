@@ -1,7 +1,46 @@
 # Upcoming features
 
-Proposed work, roughly in order of usefulness within each group. Nothing here
-is started.
+Proposed work. The accessibility group is the priority; the rest is roughly in
+order of usefulness within each group. Nothing here is started.
+
+## Accessibility
+
+These two come first. Together they are what would let someone use the desktop
+without a hand on the keyboard or touchpad.
+
+### Calibration that is quick to start and keeps getting better
+
+- [ ] Research first, intensively: survey the published work on few-point,
+      single-point and implicit gaze calibration, and measure every candidate
+      against the simulated user in `tests/gaze_sim.py` and against real
+      sessions before choosing defaults.
+- [ ] One-shot calibration at several durations: a single pass offered in
+      different lengths, from one dot for a few seconds, through today's nine
+      dots in half a minute, to a longer and more thorough pass. Each reports
+      the typical miss it achieved, so the trade between time spent and
+      precision is visible.
+- [ ] Continuous precision learning: keep refining the model during normal
+      use, from the moments that reveal where the user was really looking,
+      such as a pinch landing on a target or a correction made straight after
+      a gaze jump. Precision should improve with use and drift should be
+      corrected without ever asking for a recalibration.
+- [ ] Safeguards for the above: learn only from evidence that agrees with
+      itself, never let precision get worse than the last explicit
+      calibration, and offer a way to reset what was learned.
+
+### Customizable gestures
+
+- [ ] Let the user map gestures to actions in a config file. Gestures include
+      a long blink, a wink and the different pinches; actions include a click,
+      a key press and holding a key down.
+- [ ] The first example to make work: a long blink holds the spacebar, as
+      push-to-talk for speaking a command to Claude. To be designed: what ends
+      the hold (a second long blink, or a time limit), and how a long blink is
+      told apart from an ordinary one and from simply closing the eyes.
+- [ ] Keyboard injection in both backends, which today send only pointer and
+      touch events.
+- [ ] Blink and wink detection as events. The eyelid opening is already
+      measured, but only to discard frames in which the iris cannot be placed.
 
 ## Gestures
 
@@ -13,8 +52,6 @@ is started.
 
 ## Eyes
 
-- [ ] Quick recalibration that corrects drift from one or two dots, without
-      redoing all nine.
 - [ ] Named calibration profiles, for different seats, glasses or users.
 - [ ] Cameras that are not at the top centre of the screen, such as an
       external webcam.
