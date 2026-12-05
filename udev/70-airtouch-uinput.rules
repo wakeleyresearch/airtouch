@@ -1,0 +1,4 @@
+# Lets the user logged in at the desktop create virtual input devices, which
+# airtouch needs for its virtual touchscreen. The file name must sort before
+# 73-seat-late.rules for the uaccess tag to take effect.
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"

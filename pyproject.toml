@@ -1,0 +1,20 @@
+[project]
+name = "airtouch"
+version = "0.2.0"
+description = "Camera-based input for Linux: your eyes move the pointer, a pinch in the air is a touch."
+readme = "README.md"
+# MediaPipe publishes no wheels for the system Python (3.15), so the project pins its own.
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "jeepney",
+    "mediapipe>=0.10",
+    "numpy",
+    "opencv-contrib-python",
+]
+
+[project.scripts]
+airtouch = "airtouch.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
